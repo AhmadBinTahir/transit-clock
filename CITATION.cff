@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Did the Planet Arrive on Time? Testing Published Transit Forecasts for Exoplanets"
+type: article
+authors:
+  - family-names: Bin Tahir
+    given-names: Ahmad
+    affiliation: ABT Dev Services
+date-released: 2026-12-29
+url: "https://github.com/AhmadBinTahir/transit-clock"
+license: MIT

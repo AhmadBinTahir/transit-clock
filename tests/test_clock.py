@@ -60,3 +60,15 @@ def test_honest_error_bars_pass_and_small_ones_are_corrected():
 def test_hosts_stay_in_one_part():
     x = [part(f"star {i}") for i in range(4000)]
     assert .27 < x.count("explore") / 4000 < .33
+
+
+def test_honest_baseline_matches_simulation():
+    from checks import honest
+    rng, F = np.random.default_rng(8), []
+    for i in range(4000):
+        raw = rng.normal(0, .001 * np.sqrt(2)); tdb = i % 2 == 0; miss = max(0, abs(raw) - (0 if tdb else SCALE))
+        F.append(dict(planet=i, host=i, s=.001, s2=.001, tdb=tdb, miss=miss, z=miss / (.001 * np.sqrt(2)), n=1))
+    H, R = honest(F), summary(F, B=5)
+    for c in ("within_1", "within_2", "q68"):
+        assert abs(H[c] - R[c]["est"]) < .035
+    assert abs(honest(F, False)["within_1"] - .6827) < .001

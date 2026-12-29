@@ -39,4 +39,9 @@ Without the clock allowance; TDB only; one pair per planet (the earliest forecas
 TESS timings of hot Jupiters have already been compared with archive forecasts (Shan et al., arXiv:2111.06678), and some of those planets are among the test stars. Later papers often reuse the data behind the forecast, which makes agreement look better than it is.
 
 ## Change log
-None yet.
+- **2026-12-29, after an independent review of the results.** `analysis/clock.py` and `results/test.json` are unchanged, and so are all outcomes. `analysis/checks.py` was added.
+  - The values called "honest" in H1 and H2 ignore the clock allowance. With it, honest errors give 96.8% within 2 sigma and a 68% point of 0.82.
+  - The mark of H4 was badly chosen: honest errors would already give 7.2% over 60 minutes. H4 is no evidence about the error bars.
+  - "Check" above is loosely worded. The code requires a complete ephemeris from the later paper, and many reference times come from joint fits, not from one new transit.
+  - The rule for repeated forecasts misses copies whose time was converted to another scale (58 forecasts in the test group). Results without them are reported.
+  - The archive's default-solution forecast for 2030, window widths, sources of checks and the imitation of the ExoClock II comparison are exploratory.
